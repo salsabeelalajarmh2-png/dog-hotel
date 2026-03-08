@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرافق والخدمات | Dog Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
+
+  <style>
+    :root {
+      --main-color: #1e5ba8;
+      --main-dark: #17477a;
+      --bg-color: #f4f7fb;
+      --text-color: #1f2937;
+      --muted-text: #5f6b7a;
+      --card-bg: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --border-color: #e5e7eb;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --footer-text: #ffffff;
+      --hero-bg: linear-gradient(135deg, #1e5ba8, #4c8dd8);
+    }
+
+    body.dark-mode {
+      --bg-color: #0f1724;
+      --text-color: #f3f4f6;
+      --muted-text: #c8d0da;
+      --card-bg: #182232;
+      --nav-bg: rgba(20, 32, 51, 0.95);
+      --border-color: rgba(255,255,255,0.12);
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      --footer-text: #f3f4f6;
+      --hero-bg: linear-gradient(135deg, #163a69, #295f9f);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.8;
+      transition: background-color .3s ease, color .3s ease;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img,
+    iframe {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* رسالة ترحيب */
+    .page-alert {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      left: 20px;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      animation: slideDown .4s ease;
+    }
+
+    .page-alert__content {
+      width: min(100%, 920px);
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .page-alert__content h3 {
+      color: var(--main-color);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .page-alert__content p {
+      font-size: .97rem;
+      line-height: 1.8;
+      color: var(--text-color);
+    }
+
+    .page-alert__close {
+      background: transparent;
+      border: none;
+      color: var(--main-color);
+      font-size: 1.5rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav__logo {
+      color: var(--main-color);
+      font-weight: 700;
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle,
+    .nav__toggle {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: var(--card-bg);
+      color: var(--main-color);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .nav__menu {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav__list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav__link {
+      color: var(--text-color);
+      font-size: .97rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: .3s ease;
+      font-weight: 500;
+    }
+
+    .nav__link:hover,
+    .nav__link.active-link {
+      color: var(--main-color);
+      background: rgba(30, 91, 168, 0.10);
+      font-weight: 700;
+    }
+
+    .nav__close {
+      display: none;
+      color: var(--main-color);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Main */
+    .main-page {
+      padding: 120px 0 60px;
+    }
+
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 50px;
+      background: var(--hero-bg);
+      border-radius: 26px;
+      padding: 28px;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-image {
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 360px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+    }
+
+    .hero-content {
+      padding: 10px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .hero-text {
+      font-size: 1.08rem;
+      opacity: 0.98;
+      max-width: 520px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--main-color);
+      font-size: 2rem;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .grid-section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .dual-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card-image {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 22px 20px;
+    }
+
+    .card-title {
+      color: var(--main-color);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .card-text {
+      color: var(--text-color);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    .main-footer {
+      background-color: var(--main-color);
+      color: var(--footer-text);
+      margin-top: 20px;
+    }
+
+    .top-footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+      padding: 40px 0;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.3);
+    }
+
+    .logo-title {
+      margin: 0;
+      color: white;
+      font-size: 1.35rem;
+    }
+
+    .label-menu {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .menu-box {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-box li {
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .menu-box a {
+      color: #e8eef8;
+    }
+
+    .menu-box a:hover {
+      text-decoration: underline;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .bottom-footer {
+      border-top: 1px solid rgba(255,255,255,.2);
+      text-align: center;
+      padding: 16px;
+    }
+
+    .copyright-txt {
+      margin: 0;
+      color: var(--footer-text);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .nav__menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 82%;
+        max-width: 320px;
+        height: 100%;
+        background: var(--card-bg);
+        border-right: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        padding: 85px 20px 30px;
+        transition: left .3s ease;
+        z-index: 9998;
+        display: block;
+        overflow-y: auto;
+      }
+
+      .nav__menu.show-menu {
+        left: 0;
+      }
+
+      .nav__list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .nav__link {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .nav__close {
+        display: block;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .hero-section,
+      .grid-section,
+      .dual-images,
+      .top-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .page-alert {
+        top: 78px;
+        right: 12px;
+        left: 12px;
+      }
+
+      .page-alert__content {
+        padding: 15px;
+      }
+    }
+
+    @media (min-width: 993px) {
+      .nav__toggle {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav__logo {
+        font-size: .98rem;
+        max-width: 68%;
+        white-space: normal;
+        line-height: 1.6;
+      }
+
+      .main-page {
+        padding: 110px 0 40px;
+      }
+
+      .hero-section {
+        padding: 18px;
+        border-radius: 20px;
+        gap: 18px;
+      }
+
+      .hero-image,
+      .hero-image img {
+        min-height: 240px;
+      }
+
+      .hero-title {
+        font-size: 1.85rem;
+      }
+
+      .hero-text {
+        font-size: .98rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .card-image img {
+        height: 220px;
+      }
+
+      .card-content {
+        padding: 18px 16px;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+      }
+
+      .page-alert__content h3 {
+        font-size: 1rem;
+      }
+
+      .page-alert__content p {
+        font-size: .9rem;
+      }
+
+      .map-container {
+        height: 230px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .theme-toggle,
+      .nav__toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .nav__actions {
+        gap: 8px;
+      }
+
+      .nav__logo {
+        font-size: .92rem;
+        max-width: 66%;
+      }
+
+      .hero-section {
+        padding: 14px;
+      }
+
+      .hero-title {
+        font-size: 1.55rem;
+      }
+
+      .hero-text {
+        font-size: .92rem;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+      }
+
+      .card-image img {
+        height: 190px;
+      }
+
+      .page-alert {
+        top: 72px;
+        right: 8px;
+        left: 8px;
+      }
+
+      .page-alert__content {
+        padding: 14px;
+        border-radius: 14px;
+        gap: 10px;
+      }
+
+      .page-alert__content h3 {
+        font-size: .98rem;
+      }
+
+      .page-alert__content p {
+        font-size: .88rem;
+      }
+
+      .map-container {
+        height: 210px;
+      }
+
+      .bottom-footer {
+        padding: 14px 10px;
+      }
+
+      .copyright-txt {
+        font-size: .9rem;
+        line-height: 1.7;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="light-mode">
+
+  <div class="page-alert" id="pageAlert">
+    <div class="page-alert__content">
+      <div>
+        <h3>مرحباً بك في صفحة المرافق والخدمات</h3>
+        <p>
+          هنا يمكنك مشاهدة أهم المرافق والخدمات التي يوفرها فندق الكلاب، مثل غرف الإقامة، مناطق اللعب، العناية الصحية، المطعم، ومناطق الاسترخاء.
+        </p>
+      </div>
+      <button class="page-alert__close" id="closeAlert" aria-label="إغلاق">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">Dog Hotel | فندق الكلاب</a>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+          <i class="ri-moon-clear-line" id="themeIcon"></i>
+        </button>
+
+        <button class="nav__toggle" id="navToggle" aria-label="فتح القائمة">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+
+      <div class="nav__menu" id="navMenu">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i><span>الرئيسية</span></a></li>
+          <li><a href="aboutus.html" class="nav__link"><i class="ri-building-line"></i><span>عن الفندق</span></a></li>
+          <li><a href="Facilities.html" class="nav__link active-link"><i class="ri-service-line"></i><span>الخدمات</span></a></li>
+          <li><a href="packges.html" class="nav__link"><i class="ri-vip-crown-line"></i><span>الباقات</span></a></li>
+          <li><a href="Activities.html" class="nav__link"><i class="ri-footprint-line"></i><span>الأنشطة</span></a></li>
+          <li><a href="blog.html" class="nav__link"><i class="ri-chat-quote-line"></i><span>آراء العملاء</span></a></li>
+          <li><a href="contact.html" class="nav__link"><i class="ri-customer-service-2-line"></i><span>تواصل معنا</span></a></li>
+          <li><a href="Singup.html" class="nav__link"><i class="ri-user-add-line"></i><span>تسجيل جديد</span></a></li>
+          <li><a href="Login.html" class="nav__link"><i class="ri-login-box-line"></i><span>تسجيل الدخول</span></a></li>
+        </ul>
+
+        <div class="nav__close" id="navClose">
+          <i class="ri-close-large-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-page">
+    <div class="container">
+      <section class="hero-section">
+        <div class="hero-image">
+          <img src="img/main photo.jpg" alt="صورة رئيسية">
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">مرافق وخدمات الكلاب</h1>
+          <p class="hero-text">
+            في فندق الكلاب نقدم مجموعة متكاملة من الخدمات والمرافق المخصصة لراحة وسعادة كلبك.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">الخدمات والمرافق للكلاب</h2>
+        <div class="grid-section">
+          <div class="card">
+            <div class="card-image">
+              <img src="img/spichal.webp" alt="غرف مريحة للكلاب">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">غرف مريحة للكلاب</h3>
+              <p class="card-text">غرف خاصة ومريحة مجهزة بأحدث وسائل الأمان والراحة لكلبك</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image">
+              <img src="img/m.avif" alt="منطقة اللعب والتفاعل">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">منطقة اللعب والتفاعل</h3>
+              <p class="card-text">مساحات واسعة للعب والتفاعل الاجتماعي بين الكلاب تحت إشراف متخصصين</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image">
+              <img src="img/hel.avif" alt="العناية الصحية والاستحمام">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">العناية الصحية والاستحمام</h3>
+              <p class="card-text">خدمات استحمام وفحص صحي دوري ورعاية خاصة للحالات الطبية</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">صالات الاستراحة للكلاب</h2>
+        <div class="dual-images">
+          <div class="card">
+            <div class="card-image">
+              <img src="img/famly.jpg" alt="منطقة الاسترخاء">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">منطقة الاسترخاء</h3>
+              <p class="card-text">مكان هادئ ومريح للكلاب للاسترخاء بعد اللعب أو التدريب</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image">
+              <img src="img/ast.jpg" alt="صالة استقبال الكلاب">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">صالة استقبال الكلاب</h3>
+              <p class="card-text">استقبال مميز لكلبك مع فريق متخصص في رعاية الضيوف من الكلاب</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">غرف الإقامة للكلاب</h2>
+        <div class="grid-section">
+          <div class="card">
+            <div class="card-image">
+              <img src="img/famly.jpg" alt="غرف الإقامة">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">غرف الإقامة</h3>
+              <p class="card-text">غرف مجهزة خصيصاً لراحة الكلاب مع متابعة مستمرة من فريق الرعاية</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">مطعم الكلاب</h2>
+        <div class="grid-section">
+          <div class="card">
+            <div class="card-image">
+              <img src="img/restorant main.jpg" alt="مطعم الكلاب">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">مطعم خاص للكلاب</h3>
+              <p class="card-text">وجبات صحية ومتنوعة تناسب جميع أنواع الكلاب بإشراف مختصين تغذية</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image">
+              <img src="img/coffe.jpg" alt="مقهى الكلاب">
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">مقهى الكلاب</h3>
+              <p class="card-text">مشروبات صحية ومنعشة للكلاب في أجواء مريحة</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <section class="top-footer">
+      <div class="logo-box">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo">
+          <h1 class="logo-title">Dog Hotel</h1>
+        </div>
+        <p style="color: #ffffff;">الراحة والسعادة لكلبك</p>
+      </div>
+
+      <div class="label-menu-box">
+        <h3 class="label-menu">الصفحات</h3>
+        <ul class="menu-box">
+          <li><a href="index.html">الصفحة الرئيسية</a></li>
+          <li><a href="blog.html">آراء العملاء</a></li>
+          <li><a href="aboutus.html">من نحن ؟</a></li>
+          <li><a href="Facilities.html">المرافق</a></li>
+          <li><a href="packges.html">الحزم المخصصة</a></li>
+          <li><a href="Activities.html">الانشطة الاخرى</a></li>
+          <li><a href="Singup.html">انشاء حساب</a></li>
+          <li><a href="contact.html">التواصل</a></li>
+          <li><a href="Login.html">تسجيل الدخول</a></li>
+        </ul>
+      </div>
+
+      <div class="label-menu-box">
+        <h3 class="label-menu">الأتصال</h3>
+        <ul class="menu-box">
+          <li><a href="#">Dog Hotel</a></li>
+          <li><a href="mailto:info@doghotel.com">info@doghotel.com</a></li>
+          <li><a href="tel:+966123456789">+966 123 456 789</a></li>
+        </ul>
+      </div>
+
+      <div class="label-menu-box newsletter-box">
+        <h3 class="label-menu">مقرنا</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50098.80545027006!2d-9.160203370898437!3d38.72552840000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1934b365c7c113%3A0x4d2d3c8fab7d3c15!2sOitavos%20Dunes%20Golf%20Club!5e0!3m2!1sen!2spt!4v1718823935188!5m2!1sen!2spt" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-footer">
+      <p class="copyright-txt">© 2025 Dog Hotel. جميع الحقوق محفوظة</p>
+    </section>
+  </footer>
+
+  <script>
+    const pageAlert = document.getElementById("pageAlert");
+    const closeAlert = document.getElementById("closeAlert");
+
+    if (closeAlert && pageAlert) {
+      closeAlert.addEventListener("click", () => {
+        pageAlert.style.display = "none";
+      });
+    }
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      body.classList.remove("light-mode");
+      body.classList.add("dark-mode");
+      if (themeIcon) themeIcon.className = "ri-sun-line";
+    } else {
+      body.classList.remove("dark-mode");
+      body.classList.add("light-mode");
+      if (themeIcon) themeIcon.className = "ri-moon-clear-line";
+    }
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        body.classList.toggle("light-mode");
+
+        const isDark = body.classList.contains("dark-mode");
+        if (themeIcon) {
+          themeIcon.className = isDark ? "ri-sun-line" : "ri-moon-clear-line";
+        }
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+    }
+
+    const navMenu = document.getElementById("navMenu");
+    const navToggle = document.getElementById("navToggle");
+    const navClose = document.getElementById("navClose");
+    const navLinks = document.querySelectorAll(".nav__link");
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        navMenu.classList.add("show-menu");
+      });
+    }
+
+    if (navClose && navMenu) {
+      navClose.addEventListener("click", () => {
+        navMenu.classList.remove("show-menu");
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        if (navMenu) {
+          navMenu.classList.remove("show-menu");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
